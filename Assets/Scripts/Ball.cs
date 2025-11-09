@@ -7,7 +7,7 @@ public class Ball : MonoBehaviour
     void Update()
     {
         var keyboard = Keyboard.current;
-        if (keyboard[Key.Space].isPressed && !GameData.Instance.IsLaunched)
+        if (keyboard[Key.Space].wasPressedThisFrame && !GameData.Instance.IsLaunched)
         {
             GameData.Instance.IsLaunched = true;
             GameData.Instance.StartTime = Time.time;
@@ -20,7 +20,6 @@ public class Ball : MonoBehaviour
         if (mouse.leftButton.wasPressedThisFrame)
         {
             var pos = mouse.position;
-            Debug.Log("x:" + pos.x + "    y:" + pos.y);
 
             // 半径内にボールがあれば、180度反転させる
             var worldPos = Camera.main.ScreenToWorldPoint(new Vector3(pos.x.ReadValue(), pos.y.ReadValue(), 0));

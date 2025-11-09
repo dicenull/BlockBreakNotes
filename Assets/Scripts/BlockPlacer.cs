@@ -1,8 +1,10 @@
+using TMPro;
 using UnityEngine;
 
 public class BlockPlacer : MonoBehaviour
 {
     [SerializeField] private GameObject _block;
+    [SerializeField] private TextMeshProUGUI _endMessage;
 
     void Awake()
     {
@@ -26,6 +28,7 @@ public class BlockPlacer : MonoBehaviour
         var list = GetComponentsInChildren<Block>();
         if (list.Length == 0)
         {
+            _endMessage.text = "GAME CLEAR!\nSpace to Restart";
             GameData.Instance.IsGameOver = true;
             Time.timeScale = 0f;
         }
