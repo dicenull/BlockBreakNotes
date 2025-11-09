@@ -15,9 +15,19 @@ public class BlockPlacer : MonoBehaviour
                 var p = new Vector3(x, y, 0) + transform.position;
 
                 var block = Instantiate(Resources.Load<GameObject>("Block"), p, Quaternion.identity);
-                // block.transform.parent = transform;
-
+                block.transform.parent = transform;
             }
+        }
+    }
+
+    void Update()
+    {
+        // 雑判定
+        var list = GetComponentsInChildren<Block>();
+        if (list.Length == 0)
+        {
+            GameData.Instance.IsGameOver = true;
+            Time.timeScale = 0f;
         }
     }
 }

@@ -3,13 +3,14 @@ using UnityEngine.InputSystem;
 
 public class Ball : MonoBehaviour
 {
-    bool isLaunched = false;
+
     void Update()
     {
         var keyboard = Keyboard.current;
-        if (keyboard[Key.Space].isPressed && !isLaunched)
+        if (keyboard[Key.Space].isPressed && !GameData.Instance.IsLaunched)
         {
-            isLaunched = true;
+            GameData.Instance.IsLaunched = true;
+            GameData.Instance.StartTime = Time.time;
 
             // 上方向ランダムに発射
             var x = Random.Range(-1.0f, 1.0f);
